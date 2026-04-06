@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Snow Route V3</title>
+    <!-- last updated: Sun Apr  5 17:03:22 EDT 2026 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#102535" />
+    <link rel="apple-touch-icon-precomposed" href="icon/ios_icon.png"/>
+    <link rel="icon" type="image/png" href="icon/favicon.png"/>
+
+    <style>
+        @font-face {
+            font-family: 'ArcadeR';
+            src: url('font/ARCADE_R.TTF');
+        }
+
+        :root {
+            --ink: #e8f6ff;
+            --muted: rgba(232, 246, 255, 0.72);
+            --panel: rgba(9, 21, 31, 0.7);
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 20px 70px rgba(0, 0, 0, 0.32);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: "Avenir Next", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(255,255,255,0.18), transparent 28rem),
+                radial-gradient(circle at 70% 0%, rgba(143,216,255,0.18), transparent 22rem),
+                linear-gradient(180deg, #193243 0%, #0d1c29 100%);
+        }
+
+        a {
+            color: #b6e5ff;
+        }
+
+        button {
+            font: inherit;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #snowfall {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app {
+            position: relative;
+            z-index: 1;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: 1rem 0.75rem 2.75rem;
+        }
+
+        #canvas-host {
+            width: min(100%, 48rem);
+            height: min(calc(100svh - 4.5rem), 56rem);
+            display: grid;
+            place-items: center;
+            padding: 0.35rem;
+        }
+
+        #canvas-frame {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            place-items: center;
+            border-radius: 1.35rem;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.015)),
+                rgba(8, 18, 28, 0.54);
+            border: 1px solid var(--panel-border);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        #canvas {
+            display: block;
+            margin: 0 auto;
+        }
+
+        #atlas {
+            display: none;
+        }
+
+        #canvas-warning {
+            color: #fff0a8;
+            font-size: 1.25rem;
+        }
+
+        .mute-button {
+            position: fixed;
+            top: max(0.85rem, env(safe-area-inset-top));
+            right: max(0.85rem, env(safe-area-inset-right));
+            z-index: 2;
+            min-height: 2.75rem;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--panel-border);
+            border-radius: 999px;
+            background: var(--panel);
+            color: var(--ink);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+            backdrop-filter: blur(14px);
+            font-weight: 700;
+        }
+
+        .footer-note {
+            position: fixed;
+            left: 50%;
+            bottom: max(0.65rem, env(safe-area-inset-bottom));
+            transform: translateX(-50%);
+            z-index: 2;
+            width: min(calc(100% - 1rem), 36rem);
+            padding: 0.55rem 0.9rem;
+            border-radius: 999px;
+            text-align: center;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            color: var(--muted);
+            background: rgba(8, 18, 28, 0.5);
+            border: 1px solid rgba(255,255,255,0.07);
+            backdrop-filter: blur(12px);
+        }
+
+        @media (max-width: 560px) {
+            .footer-note {
+                font-size: 0.74rem;
+                width: min(calc(100% - 0.9rem), 30rem);
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="snowfall" aria-hidden="true"></canvas>
+    <button class="mute-button" id="mute-toggle" type="button">Mute</button>
+    <main class="app">
+        <div id="canvas-host">
+            <div id="canvas-frame">
+                <div style="font-family: ArcadeR"></div>
+                <canvas id='canvas'><div id="canvas-warning">Your browser does not support HTML Canvas. Please upgrade.</div></canvas>
+            </div>
+        </div>
+    </main>
+    <div class="footer-note">
+        Modified from <a href="https://github.com/Alex313031/web-pacman" target="_blank" rel="noreferrer">Alex313031/web-pacman</a>.
+        See <a href="./MODIFICATIONS.md">modifications</a> and <a href="./LICENSE">license</a>.
+    </div>
+    <canvas id='atlas'></canvas>
+    <script src="pacman.js"></script>
+    <script src="shell.js"></script>
+</body>
+</html>
